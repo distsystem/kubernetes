@@ -1232,7 +1232,7 @@ func (pl *DynamicResources) PodGroupPostFilter(
 	}
 
 	podGroupState, err := getPodGroupStateDataFromPodGroupCycleState(state)
-	if err != nil {
+	if err != nil && !errors.Is(err, fwk.ErrNotFound) {
 		return nil, statusError(logger, err)
 	}
 
