@@ -61,12 +61,12 @@ func NewStopperController(client clientset.Interface, informers moiraiinformers.
 	}})
 	c.pods = pods.Informer().GetIndexer()
 	c.loop = newLoop(StopperControllerName, c.sync)
-	c.loop.watch(informers.Projects().Informer(), func(obj any) string {
+	c.loop.watch(informers.Projects().Informer(), c.dir.Invalidating(func(obj any) string {
 		if p, ok := obj.(*moiraiv1alpha1.Project); ok {
 			return p.Name
 		}
 		return ""
-	})
+	}))
 	c.loop.watch(pods.Informer(), func(obj any) string {
 		if p, ok := obj.(*v1.Pod); ok && p.Spec.NodeName != "" {
 			return p.Labels[k8smeta.LabelProject]
@@ -76,8 +76,8 @@ func NewStopperController(client clientset.Interface, informers moiraiinformers.
 	// Who holds which role changes with people and teams, and enforcement with the credit
 	// policy; any project may then stop pods.
 	all := func(any) string { return everyProject }
-	c.loop.watch(informers.Persons().Informer(), all)
-	c.loop.watch(informers.Teams().Informer(), all)
+	c.loop.watch(informers.Persons().Informer(), c.dir.Invalidating(all))
+	c.loop.watch(informers.Teams().Informer(), c.dir.Invalidating(all))
 	c.loop.watch(informers.CreditPolicies().Informer(), all)
 	return c
 }

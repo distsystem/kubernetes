@@ -33,7 +33,7 @@ func NewProjectController(client clientset.Interface, informers moiraiinformers.
 	c := &ProjectController{client: client, dir: directory.New(informers.Projects(), informers.Persons(), informers.Teams())}
 	c.loop = newLoop(ProjectControllerName, c.sync)
 	// Any change can move roles on every project, and the directory is small: one key for all.
-	all := func(any) string { return "all" }
+	all := c.dir.Invalidating(func(any) string { return "all" })
 	c.loop.watch(informers.Projects().Informer(), all)
 	c.loop.watch(informers.Persons().Informer(), all)
 	c.loop.watch(informers.Teams().Informer(), all)

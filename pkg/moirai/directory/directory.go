@@ -46,6 +46,17 @@ func New(projects moiraiinformers.ProjectInformer, people moiraiinformers.Person
 	return d
 }
 
+// Invalidating returns key, which first marks the snapshot stale, for queueing work on changes of
+// the directory's informers. An informer stores a change before it notifies its handlers, but
+// notifies the snapshot's handler and a controller's in no set order, so work queued without it
+// can read the snapshot from before the change and never see the change.
+func (d *Directory) Invalidating(key func(obj any) string) func(obj any) string {
+	return func(obj any) string {
+		d.changes.Add(1)
+		return key(obj)
+	}
+}
+
 // HasSynced reports whether the informers have synced.
 func (d *Directory) HasSynced() bool {
 	for _, s := range d.synced {
