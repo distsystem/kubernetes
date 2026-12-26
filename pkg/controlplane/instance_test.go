@@ -79,6 +79,7 @@ import (
 	corerest "k8s.io/kubernetes/pkg/registry/core/rest"
 	discoveryrest "k8s.io/kubernetes/pkg/registry/discovery/rest"
 	lifecyclerest "k8s.io/kubernetes/pkg/registry/lifecycle/rest"
+	moirairest "k8s.io/kubernetes/pkg/registry/moirai/rest"
 	networkingrest "k8s.io/kubernetes/pkg/registry/networking/rest"
 	noderest "k8s.io/kubernetes/pkg/registry/node/rest"
 	policyrest "k8s.io/kubernetes/pkg/registry/policy/rest"
@@ -562,7 +563,8 @@ func TestGenericStorageProviders(t *testing.T) {
 			storagerest.RESTStorageProvider,
 			appsrest.StorageProvider,
 			resourcerest.RESTStorageProvider,
-			lifecyclerest.RESTStorageProvider:
+			lifecyclerest.RESTStorageProvider,
+			moirairest.StorageProvider:
 			// all these are non-generic, but kube specific
 			continue
 		default:
