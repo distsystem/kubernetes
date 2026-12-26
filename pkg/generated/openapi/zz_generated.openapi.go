@@ -43191,7 +43191,7 @@ func schema_k8sio_api_moirai_v1alpha1_PersonSpec(ref common.ReferenceCallback) c
 					},
 					"email": {
 						SchemaProps: spec.SchemaProps{
-							Description: "email is the person's email address on GitHub.",
+							Description: "email is the person's email address on GitHub; empty until they sign in.",
 							Default:     "",
 							Type:        []string{"string"},
 							Format:      "",

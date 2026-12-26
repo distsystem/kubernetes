@@ -170,7 +170,7 @@ type PersonSpec struct {
 	// login is the person's GitHub login; empty once GitHub gives it to someone else.
 	// +optional
 	Login string `json:"login,omitempty" protobuf:"bytes,2,opt,name=login"`
-	// email is the person's email address on GitHub.
+	// email is the person's email address on GitHub; empty until they sign in.
 	Email string `json:"email" protobuf:"bytes,3,opt,name=email"`
 	// displayName is the person's name on GitHub.
 	DisplayName string `json:"displayName" protobuf:"bytes,4,opt,name=displayName"`

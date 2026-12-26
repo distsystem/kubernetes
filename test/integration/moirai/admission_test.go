@@ -213,7 +213,7 @@ func TestWritersAndRules(t *testing.T) {
 		return asMoiraid.Persons().Delete(ctx, "u-alice", metav1.DeleteOptions{DryRun: dry})
 	})
 	gone := person("u-dana", "dana", 4)
-	gone.Spec.Home = ""
+	gone.Spec.Home, gone.Spec.Email = "", ""
 	expect(t, "", createPerson(asMoiraid, gone))
 	expect(t, "", func(dry []string) error {
 		return asMoiraid.Persons().Delete(ctx, "u-dana", metav1.DeleteOptions{DryRun: dry})

@@ -142,7 +142,7 @@ message PersonSpec {
   // +optional
   optional string login = 2;
 
-  // email is the person's email address on GitHub.
+  // email is the person's email address on GitHub; empty until they sign in.
   optional string email = 3;
 
   // displayName is the person's name on GitHub.

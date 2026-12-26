@@ -132,7 +132,6 @@ func ValidatePerson(p *moirai.Person) field.ErrorList {
 	if p.Spec.GitHubID <= 0 {
 		all = append(all, field.Invalid(spec.Child("githubID"), p.Spec.GitHubID, "must be a GitHub user ID"))
 	}
-	all = append(all, required(spec.Child("email"), p.Spec.Email)...)
 	all = append(all, optionalDNSLabel(spec.Child("home"), p.Spec.Home)...)
 	return append(all, optionalDNSLabel(spec.Child("defaultProject"), p.Spec.DefaultProject)...)
 }

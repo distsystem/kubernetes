@@ -15241,7 +15241,7 @@
           "type": "string"
         },
         "email": {
-          "description": "email is the person's email address on GitHub.",
+          "description": "email is the person's email address on GitHub; empty until they sign in.",
           "type": "string"
         },
         "githubID": {

@@ -108,7 +108,7 @@ var map_PersonSpec = map[string]string{
 	"":               "PersonSpec is what is known about a person.",
 	"githubID":       "githubID is the person's GitHub user ID, which GitHub never gives anyone else.",
 	"login":          "login is the person's GitHub login; empty once GitHub gives it to someone else.",
-	"email":          "email is the person's email address on GitHub.",
+	"email":          "email is the person's email address on GitHub; empty until they sign in.",
 	"displayName":    "displayName is the person's name on GitHub.",
 	"home":           "home is the person's own project, made at their first sign-in; it names their namespace.",
 	"defaultProject": "defaultProject is the project pods in the person's namespace bill when they name none; home when empty or retired.",

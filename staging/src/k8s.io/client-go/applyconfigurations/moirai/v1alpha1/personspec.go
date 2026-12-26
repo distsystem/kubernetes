@@ -31,7 +31,7 @@ type PersonSpecApplyConfiguration struct {
 	GitHubID *int64 `json:"githubID,omitempty"`
 	// login is the person's GitHub login; empty once GitHub gives it to someone else.
 	Login *string `json:"login,omitempty"`
-	// email is the person's email address on GitHub.
+	// email is the person's email address on GitHub; empty until they sign in.
 	Email *string `json:"email,omitempty"`
 	// displayName is the person's name on GitHub.
 	DisplayName *string `json:"displayName,omitempty"`
