@@ -43503,7 +43503,7 @@ func schema_k8sio_api_moirai_v1alpha1_ProjectStatus(ref common.ReferenceCallback
 					},
 					"runsOut": {
 						SchemaProps: spec.SchemaProps{
-							Description: "runsOut is when, at this rate, the project or a project above it has nothing left to spend; absent when that never happens. Written by moirai-history.",
+							Description: "runsOut is when, at this rate, the project's own limit has nothing left for it and the projects below it; at or before at when nothing is left already, and absent for a project without a limit or one that never runs out. The gate and the stopper take the earliest runsOut from a project up to the root. Written by moirai-history.",
 							Ref:         ref(metav1.MicroTime{}.OpenAPIModelName()),
 						},
 					},

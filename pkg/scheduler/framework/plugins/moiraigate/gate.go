@@ -1,6 +1,7 @@
 // Package moiraigate is Moirai's gate: kube-scheduler holds back a metered pod until its project
 // has something left to spend and the credit policy prices what it runs. It judges each pod
-// when it enters the scheduling queue, from what moirai-history wrote in the project's status.
+// when it enters the scheduling queue, from what moirai-history wrote in the status of the pod's
+// project and of the projects above it.
 package moiraigate
 
 import (
@@ -91,11 +92,25 @@ func (g *Gate) judge(pod *v1.Pod, policy *moiraiv1alpha1.CreditPolicy) (reason, 
 		return k8smeta.ReasonNoProject, fmt.Sprintf("the pod bills project %q, which does not exist", name)
 	case project.Spec.Retired:
 		return k8smeta.ReasonNoProject, fmt.Sprintf("the pod bills project %q, which is retired", name)
-	case project.Status.At == nil:
-		return k8smeta.ReasonNotCounted, fmt.Sprintf("moirai-history has not yet counted what project %q spent", name)
-	case project.Status.RunsOut != nil && !g.now().Before(project.Status.RunsOut.Time):
-		return k8smeta.ReasonInsufficientCredit, fmt.Sprintf("project %q, or a project above it, has nothing left to spend", name)
-	case policy == nil:
+	}
+	// Each limit from the pod's project up to the root caps what it may spend.
+	seen := map[string]bool{}
+	for p := project; ; {
+		if p.Status.At == nil {
+			return k8smeta.ReasonNotCounted, fmt.Sprintf("moirai-history has not yet counted what project %q spent", p.Name)
+		}
+		if p.Status.RunsOut != nil && !g.now().Before(p.Status.RunsOut.Time) {
+			return k8smeta.ReasonInsufficientCredit, fmt.Sprintf("project %q has nothing left to spend", p.Name)
+		}
+		if p.Spec.Parent == "" {
+			break
+		}
+		seen[p.Name] = true
+		if p, err = g.projects.Get(p.Spec.Parent); err != nil || seen[p.Name] {
+			return k8smeta.ReasonNoProject, fmt.Sprintf("project %q is not under the root project", name)
+		}
+	}
+	if policy == nil {
 		return k8smeta.ReasonNoRate, "there is no credit policy yet"
 	}
 	class := strings.TrimPrefix(g.class(pod), k8smeta.ClassPrefix)

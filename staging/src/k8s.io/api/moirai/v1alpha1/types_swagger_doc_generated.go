@@ -180,7 +180,7 @@ var map_ProjectStatus = map[string]string{
 	"spent":      "spent is what the project and every project below it had spent at the moment at, in millionths of a dollar, running pods included. Written by moirai-history.",
 	"rate":       "rate is what they spend per hour at the moment at, in millionths of a dollar. Written by moirai-history.",
 	"at":         "at is the moment spent and rate hold for. Written by moirai-history.",
-	"runsOut":    "runsOut is when, at this rate, the project or a project above it has nothing left to spend; absent when that never happens. Written by moirai-history.",
+	"runsOut":    "runsOut is when, at this rate, the project's own limit has nothing left for it and the projects below it; at or before at when nothing is left already, and absent for a project without a limit or one that never runs out. The gate and the stopper take the earliest runsOut from a project up to the root. Written by moirai-history.",
 	"roles":      "roles are the people holding a role on the project, and where it comes from. Written by kube-controller-manager.",
 	"conditions": "conditions report problems of the project's place in the tree. Written by kube-controller-manager.",
 }

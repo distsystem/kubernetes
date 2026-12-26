@@ -36,6 +36,9 @@ func gate(t *testing.T, policy *moiraiv1alpha1.CreditPolicy) *Gate {
 		project("new", func(p *moiraiv1alpha1.Project) { p.Status.At = nil }),
 		project("spent", func(p *moiraiv1alpha1.Project) { p.Status.RunsOut = &metav1.MicroTime{Time: now} }),
 		project("spending", func(p *moiraiv1alpha1.Project) { p.Status.RunsOut = &metav1.MicroTime{Time: now.Add(time.Second)} }),
+		project("in-spent", func(p *moiraiv1alpha1.Project) { p.Spec.Parent = "spent" }),
+		project("in-new", func(p *moiraiv1alpha1.Project) { p.Spec.Parent = "new" }),
+		project("adrift", func(p *moiraiv1alpha1.Project) { p.Spec.Parent = "nowhere" }),
 	} {
 		if err := projects.Add(p); err != nil {
 			t.Fatal(err)
@@ -108,6 +111,9 @@ func TestJudge(t *testing.T) {
 		{"a project moirai-history has not counted", k8smeta.ReasonNotCounted, pod("new")},
 		{"a project that ran out at this moment", k8smeta.ReasonInsufficientCredit, pod("spent")},
 		{"a project that runs out a second from now", "", pod("spending")},
+		{"a project under one that ran out", k8smeta.ReasonInsufficientCredit, pod("in-spent")},
+		{"a project under one moirai-history has not counted", k8smeta.ReasonNotCounted, pod("in-new")},
+		{"a project whose parent does not exist", k8smeta.ReasonNoProject, pod("adrift")},
 		{"a class without a rate", k8smeta.ReasonNoRate, pod("cv", func(p *v1.Pod) { p.Spec.PriorityClassName = "moirai-spot" })},
 		{"a group's class over the pod's", k8smeta.ReasonNoRate, pod("cv", func(p *v1.Pod) {
 			p.Spec.SchedulingGroup = &v1.PodSchedulingGroup{PodGroupName: ptr.To("gang")}

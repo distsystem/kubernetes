@@ -39,12 +39,15 @@ func TestStopperAndSessions(t *testing.T) {
 	editors := func(team string) moiraiv1alpha1.ProjectMember {
 		return moiraiv1alpha1.ProjectMember{Team: team, Role: moiraiv1alpha1.ProjectRoleEditor}
 	}
-	for name, runsOut := range map[string]*time.Time{"cv": nil, "out": ptrTime(now.Add(-time.Minute)), "soon": ptrTime(now.Add(3 * time.Second)), "old": nil, "lost": nil} {
-		team := "vision"
+	for name, runsOut := range map[string]*time.Time{"cv": nil, "out": ptrTime(now.Add(-time.Minute)), "soon": ptrTime(now.Add(3 * time.Second)), "beneath": nil, "old": nil, "lost": nil} {
+		team, parent := "vision", "lab"
 		if name == "lost" {
 			team = "leaving"
 		}
-		p := project(name, "lab", editors(team))
+		if name == "beneath" {
+			parent = "soon"
+		}
+		p := project(name, parent, editors(team))
 		p.Spec.Retired = name == "old"
 		p, err := m.Projects().Create(ctx, p, metav1.CreateOptions{})
 		if err != nil {
@@ -73,7 +76,7 @@ func TestStopperAndSessions(t *testing.T) {
 		ObjectMeta: metav1.ObjectMeta{Name: moiraiv1alpha1.CreditPolicyName},
 		Spec:       moiraiv1alpha1.CreditPolicySpec{Reason: "test", Enforcement: moiraiv1alpha1.EnforcementShadow},
 	}, metav1.CreateOptions{}))
-	for _, project := range []string{"cv", "out", "soon", "old", "lost"} {
+	for _, project := range []string{"cv", "out", "soon", "beneath", "old", "lost"} {
 		must(admin.CoreV1().Pods("project-bob").Create(ctx, &corev1.Pod{
 			ObjectMeta: metav1.ObjectMeta{Name: "on-" + project, Labels: map[string]string{k8smeta.LabelProject: project}, Finalizers: []string{k8smeta.FinalizerMetered}},
 			Spec:       corev1.PodSpec{NodeName: "n1", Containers: []corev1.Container{{Name: "main", Image: "registry.k8s.io/pause:3.10.2"}}},
@@ -143,6 +146,7 @@ func TestStopperAndSessions(t *testing.T) {
 	eventually(t, "the used-up project's pod stopped", stopped("on-out", k8smeta.ReasonOutOfCredit))
 	eventually(t, "the retired project's pod stopped", stopped("on-old", k8smeta.ReasonOutOfCredit))
 	eventually(t, "the pod stopped when its project ran out", stopped("on-soon", k8smeta.ReasonOutOfCredit))
+	eventually(t, "the pod stopped when the project above its own ran out", stopped("on-beneath", k8smeta.ReasonOutOfCredit))
 	if err := running("on-cv"); err != nil {
 		t.Fatal(err)
 	}

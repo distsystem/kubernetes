@@ -119,14 +119,19 @@ func (c *StopperController) sync(ctx context.Context, project string) error {
 		shadow = policy.Spec.Enforcement == moiraiv1alpha1.EnforcementShadow
 	}
 	p := s.Projects[project]
-	var spent bool
+	// A project's own limit, used up, stops the pods of the projects below it too.
 	if p != nil && p.Status.RunsOut != nil {
 		if wait := p.Status.RunsOut.Sub(c.now()); wait > 0 {
 			c.loop.queue.AddAfter(project, wait)
 		} else {
-			spent = true
+			for name := range s.Projects {
+				if s.Tree.Below(name, project) {
+					c.loop.queue.Add(name)
+				}
+			}
 		}
 	}
+	spent := usedUp(s, project, c.now())
 	pods, err := c.pods.ByIndex(byProject, project)
 	if err != nil {
 		return err
@@ -185,4 +190,15 @@ func ignoreGone(err error) error {
 		return nil
 	}
 	return err
+}
+
+// usedUp reports whether a limit from project up to the root has nothing left at now.
+func usedUp(s *directory.Snapshot, project string, now time.Time) bool {
+	path, _ := s.Tree.Path(project)
+	for _, at := range path {
+		if p := s.Projects[at.ID]; p != nil && p.Status.RunsOut != nil && !now.Before(p.Status.RunsOut.Time) {
+			return true
+		}
+	}
+	return false
 }

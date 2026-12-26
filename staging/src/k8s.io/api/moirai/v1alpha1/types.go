@@ -98,8 +98,10 @@ type ProjectStatus struct {
 	// at is the moment spent and rate hold for. Written by moirai-history.
 	// +optional
 	At *metav1.MicroTime `json:"at,omitempty" protobuf:"bytes,3,opt,name=at"`
-	// runsOut is when, at this rate, the project or a project above it has nothing left to
-	// spend; absent when that never happens. Written by moirai-history.
+	// runsOut is when, at this rate, the project's own limit has nothing left for it and the
+	// projects below it; at or before at when nothing is left already, and absent for a project
+	// without a limit or one that never runs out. The gate and the stopper take the earliest
+	// runsOut from a project up to the root. Written by moirai-history.
 	// +optional
 	RunsOut *metav1.MicroTime `json:"runsOut,omitempty" protobuf:"bytes,4,opt,name=runsOut"`
 	// roles are the people holding a role on the project, and where it comes from. Written by
