@@ -115,6 +115,9 @@ func moirai(s *directory.Snapshot, user string, attrs authorizer.Attributes) str
 			if s.Root != "" && s.Covers(user, s.Root, tenancy.Admin) {
 				return "admins of the root project delete people"
 			}
+			if p := s.People[name]; user == identity.Moiraid && p != nil && p.Spec.Home == "" {
+				return "moiraid deletes people who leave GitHub before signing in"
+			}
 		}
 	case "teams/":
 		if (write || verb == "delete") && user == identity.Moiraid {

@@ -36,6 +36,9 @@ func TestAuthorizer(t *testing.T) {
 			return created(asMoiraid.Projects().Create(ctx, project(p.Spec.Home, "lab"), metav1.CreateOptions{DryRun: dry}))
 		})
 	}
+	carol := person("u-carol", "carol", 3)
+	carol.Spec.Home = ""
+	write(created(asMoiraid.Persons().Create(ctx, carol, metav1.CreateOptions{})))
 	write(created(asMoiraid.Teams().Create(ctx, &moiraiv1alpha1.Team{
 		ObjectMeta: metav1.ObjectMeta{Name: "vision"},
 		Spec: moiraiv1alpha1.TeamSpec{DisplayName: "Vision", GitHub: &moiraiv1alpha1.GitHubTeam{ID: 7, Slug: "vision"},
@@ -84,6 +87,8 @@ func TestAuthorizer(t *testing.T) {
 		{bob, "get", m, "people", "", "", "u-alice", false},
 		{bob, "delete", m, "people", "", "", "u-alice", false},
 		{alice, "delete", m, "people", "", "", "u-bob", true},
+		{moiraid, "delete", m, "people", "", "", "u-carol", true},
+		{moiraid, "delete", m, "people", "", "", "u-bob", false},
 		{alice, "create", m, "projects", "", "", "", true},
 		{bob, "create", m, "projects", "", "", "", false},
 		{identity.History, "update", m, "projects", "status", "", "cv", true},

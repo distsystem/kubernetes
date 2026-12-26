@@ -210,7 +210,13 @@ func TestWritersAndRules(t *testing.T) {
 	expect(t, "written by the person", setPerson(asBob, "u-alice", func(s *moiraiv1alpha1.PersonSpec) { s.DefaultProject = "lab" }))
 	expect(t, "project nowhere does not exist", setPerson(asBob, "u-bob", func(s *moiraiv1alpha1.PersonSpec) { s.DefaultProject = "nowhere" }))
 	expect(t, "deleting a person takes admin on lab", func(dry []string) error {
-		return asBob.Persons().Delete(ctx, "u-alice", metav1.DeleteOptions{DryRun: dry})
+		return asMoiraid.Persons().Delete(ctx, "u-alice", metav1.DeleteOptions{DryRun: dry})
+	})
+	gone := person("u-dana", "dana", 4)
+	gone.Spec.Home = ""
+	expect(t, "", createPerson(asMoiraid, gone))
+	expect(t, "", func(dry []string) error {
+		return asMoiraid.Persons().Delete(ctx, "u-dana", metav1.DeleteOptions{DryRun: dry})
 	})
 
 	// The credit policy: made by moiraid, changed by the root's admins, who are recorded.

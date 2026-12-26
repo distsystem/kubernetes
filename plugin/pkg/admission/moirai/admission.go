@@ -291,6 +291,9 @@ func (p *Plugin) projectStatus(a admission.Attributes, user string) string {
 func (p *Plugin) person(a admission.Attributes, d *directory.Snapshot, user string) string {
 	switch a.GetOperation() {
 	case admission.Delete:
+		if old, _ := a.GetOldObject().(*moirai.Person); user == identity.Moiraid && old != nil && old.Spec.Home == "" {
+			return ""
+		}
 		return needAdmin(d, user, d.Root, "deleting a person")
 	case admission.Create:
 		if user != identity.Moiraid {
