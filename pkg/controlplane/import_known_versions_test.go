@@ -47,7 +47,8 @@ func TestGroupVersions(t *testing.T) {
 		t.Errorf("No additional unnamespaced groups should be created")
 	}
 
-	if err := apinamingtest.VerifyGroupNames(legacyscheme.Scheme, legacyUnsuffixedGroups); err != nil {
+	// Moirai's group carries the moirai.dist.systems prefix of its labels and annotations.
+	if err := apinamingtest.VerifyGroupNames(legacyscheme.Scheme, legacyUnsuffixedGroups.Union(sets.NewString("moirai.dist.systems"))); err != nil {
 		t.Errorf("%v", err)
 	}
 }

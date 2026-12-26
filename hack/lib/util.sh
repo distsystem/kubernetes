@@ -297,6 +297,9 @@ kube::util::group-version-to-pkg-path() {
     internal.apiserver.k8s.io/v1alpha1)
       echo "staging/src/k8s.io/api/apiserverinternal/v1alpha1"
       ;;
+    moirai.dist.systems/v1alpha1)
+      echo "staging/src/k8s.io/api/moirai/v1alpha1"
+      ;;
     *.k8s.io)
       echo "pkg/apis/${group_version%.*k8s.io}"
       ;;

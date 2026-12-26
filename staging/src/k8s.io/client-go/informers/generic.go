@@ -49,6 +49,7 @@ import (
 	flowcontrolv1beta2 "k8s.io/api/flowcontrol/v1beta2"
 	v1beta3 "k8s.io/api/flowcontrol/v1beta3"
 	lifecyclev1alpha1 "k8s.io/api/lifecycle/v1alpha1"
+	moiraiv1alpha1 "k8s.io/api/moirai/v1alpha1"
 	networkingv1 "k8s.io/api/networking/v1"
 	networkingv1beta1 "k8s.io/api/networking/v1beta1"
 	nodev1 "k8s.io/api/node/v1"
@@ -318,6 +319,16 @@ func (f *sharedInformerFactory) ForResource(resource schema.GroupVersionResource
 		return &genericInformer{resource: resource.GroupResource(), informer: f.Lifecycle().V1alpha1().Evictions().Informer()}, nil
 	case lifecyclev1alpha1.SchemeGroupVersion.WithResource("evictionrequests"):
 		return &genericInformer{resource: resource.GroupResource(), informer: f.Lifecycle().V1alpha1().EvictionRequests().Informer()}, nil
+
+		// Group=moirai.dist.systems, Version=v1alpha1
+	case moiraiv1alpha1.SchemeGroupVersion.WithResource("creditpolicies"):
+		return &genericInformer{resource: resource.GroupResource(), informer: f.Moirai().V1alpha1().CreditPolicies().Informer()}, nil
+	case moiraiv1alpha1.SchemeGroupVersion.WithResource("people"):
+		return &genericInformer{resource: resource.GroupResource(), informer: f.Moirai().V1alpha1().Persons().Informer()}, nil
+	case moiraiv1alpha1.SchemeGroupVersion.WithResource("projects"):
+		return &genericInformer{resource: resource.GroupResource(), informer: f.Moirai().V1alpha1().Projects().Informer()}, nil
+	case moiraiv1alpha1.SchemeGroupVersion.WithResource("teams"):
+		return &genericInformer{resource: resource.GroupResource(), informer: f.Moirai().V1alpha1().Teams().Informer()}, nil
 
 		// Group=networking.k8s.io, Version=v1
 	case networkingv1.SchemeGroupVersion.WithResource("ipaddresses"):

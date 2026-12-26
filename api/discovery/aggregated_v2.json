@@ -2627,6 +2627,114 @@
           "version": "v1alpha1"
         }
       ]
+    },
+    {
+      "metadata": {
+        "name": "moirai.dist.systems"
+      },
+      "versions": [
+        {
+          "freshness": "Current",
+          "resources": [
+            {
+              "resource": "creditpolicies",
+              "responseKind": {
+                "group": "",
+                "kind": "CreditPolicy",
+                "version": ""
+              },
+              "scope": "Cluster",
+              "singularResource": "creditpolicy",
+              "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+              ]
+            },
+            {
+              "resource": "people",
+              "responseKind": {
+                "group": "",
+                "kind": "Person",
+                "version": ""
+              },
+              "scope": "Cluster",
+              "singularResource": "person",
+              "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+              ]
+            },
+            {
+              "resource": "projects",
+              "responseKind": {
+                "group": "",
+                "kind": "Project",
+                "version": ""
+              },
+              "scope": "Cluster",
+              "singularResource": "project",
+              "subresources": [
+                {
+                  "responseKind": {
+                    "group": "",
+                    "kind": "Project",
+                    "version": ""
+                  },
+                  "subresource": "status",
+                  "verbs": [
+                    "get",
+                    "patch",
+                    "update"
+                  ]
+                }
+              ],
+              "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+              ]
+            },
+            {
+              "resource": "teams",
+              "responseKind": {
+                "group": "",
+                "kind": "Team",
+                "version": ""
+              },
+              "scope": "Cluster",
+              "singularResource": "team",
+              "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+              ]
+            }
+          ],
+          "version": "v1alpha1"
+        }
+      ]
     }
   ],
   "kind": "APIGroupDiscoveryList",

@@ -48,6 +48,7 @@ import (
 	v1beta3 "k8s.io/api/flowcontrol/v1beta3"
 	imagepolicyv1alpha1 "k8s.io/api/imagepolicy/v1alpha1"
 	lifecyclev1alpha1 "k8s.io/api/lifecycle/v1alpha1"
+	moiraiv1alpha1 "k8s.io/api/moirai/v1alpha1"
 	networkingv1 "k8s.io/api/networking/v1"
 	networkingv1beta1 "k8s.io/api/networking/v1beta1"
 	nodev1 "k8s.io/api/node/v1"
@@ -105,6 +106,7 @@ import (
 	internal "k8s.io/client-go/applyconfigurations/internal"
 	applyconfigurationslifecyclev1alpha1 "k8s.io/client-go/applyconfigurations/lifecycle/v1alpha1"
 	applyconfigurationsmetav1 "k8s.io/client-go/applyconfigurations/meta/v1"
+	applyconfigurationsmoiraiv1alpha1 "k8s.io/client-go/applyconfigurations/moirai/v1alpha1"
 	applyconfigurationsnetworkingv1 "k8s.io/client-go/applyconfigurations/networking/v1"
 	applyconfigurationsnetworkingv1beta1 "k8s.io/client-go/applyconfigurations/networking/v1beta1"
 	applyconfigurationsnodev1 "k8s.io/client-go/applyconfigurations/node/v1"
@@ -1424,6 +1426,40 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &applyconfigurationsmetav1.PreconditionsApplyConfiguration{}
 	case metav1.SchemeGroupVersion.WithKind("TypeMeta"):
 		return &applyconfigurationsmetav1.TypeMetaApplyConfiguration{}
+
+		// Group=moirai.dist.systems, Version=v1alpha1
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("CreditPolicy"):
+		return &applyconfigurationsmoiraiv1alpha1.CreditPolicyApplyConfiguration{}
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("CreditPolicySpec"):
+		return &applyconfigurationsmoiraiv1alpha1.CreditPolicySpecApplyConfiguration{}
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("EffectiveRole"):
+		return &applyconfigurationsmoiraiv1alpha1.EffectiveRoleApplyConfiguration{}
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("GitHubTeam"):
+		return &applyconfigurationsmoiraiv1alpha1.GitHubTeamApplyConfiguration{}
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("Person"):
+		return &applyconfigurationsmoiraiv1alpha1.PersonApplyConfiguration{}
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("PersonSpec"):
+		return &applyconfigurationsmoiraiv1alpha1.PersonSpecApplyConfiguration{}
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("Project"):
+		return &applyconfigurationsmoiraiv1alpha1.ProjectApplyConfiguration{}
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("ProjectLimit"):
+		return &applyconfigurationsmoiraiv1alpha1.ProjectLimitApplyConfiguration{}
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("ProjectMember"):
+		return &applyconfigurationsmoiraiv1alpha1.ProjectMemberApplyConfiguration{}
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("ProjectSpec"):
+		return &applyconfigurationsmoiraiv1alpha1.ProjectSpecApplyConfiguration{}
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("ProjectStatus"):
+		return &applyconfigurationsmoiraiv1alpha1.ProjectStatusApplyConfiguration{}
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("ResourceModel"):
+		return &applyconfigurationsmoiraiv1alpha1.ResourceModelApplyConfiguration{}
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("ServiceClass"):
+		return &applyconfigurationsmoiraiv1alpha1.ServiceClassApplyConfiguration{}
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("Team"):
+		return &applyconfigurationsmoiraiv1alpha1.TeamApplyConfiguration{}
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("TeamMember"):
+		return &applyconfigurationsmoiraiv1alpha1.TeamMemberApplyConfiguration{}
+	case moiraiv1alpha1.SchemeGroupVersion.WithKind("TeamSpec"):
+		return &applyconfigurationsmoiraiv1alpha1.TeamSpecApplyConfiguration{}
 
 		// Group=networking.k8s.io, Version=v1
 	case networkingv1.SchemeGroupVersion.WithKind("HTTPIngressPath"):

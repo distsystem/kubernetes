@@ -1,0 +1,15 @@
+{
+  "apiVersion": "v1",
+  "kind": "APIGroup",
+  "name": "moirai.dist.systems",
+  "preferredVersion": {
+    "groupVersion": "moirai.dist.systems/v1alpha1",
+    "version": "v1alpha1"
+  },
+  "versions": [
+    {
+      "groupVersion": "moirai.dist.systems/v1alpha1",
+      "version": "v1alpha1"
+    }
+  ]
+}

@@ -11489,6 +11489,311 @@ var schemaYAML = typed.YAMLObject(`types:
         scalar: string
       default: ""
     elementRelationship: atomic
+- name: io.k8s.api.moirai.v1alpha1.CreditPolicy
+  map:
+    fields:
+    - name: apiVersion
+      type:
+        scalar: string
+    - name: kind
+      type:
+        scalar: string
+    - name: metadata
+      type:
+        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta
+      default: {}
+    - name: spec
+      type:
+        namedType: io.k8s.api.moirai.v1alpha1.CreditPolicySpec
+      default: {}
+- name: io.k8s.api.moirai.v1alpha1.CreditPolicySpec
+  map:
+    fields:
+    - name: classes
+      type:
+        list:
+          elementType:
+            namedType: io.k8s.api.moirai.v1alpha1.ServiceClass
+          elementRelationship: associative
+          keys:
+          - name
+    - name: enforcement
+      type:
+        scalar: string
+      default: ""
+    - name: models
+      type:
+        list:
+          elementType:
+            namedType: io.k8s.api.moirai.v1alpha1.ResourceModel
+          elementRelationship: associative
+          keys:
+          - name
+    - name: reason
+      type:
+        scalar: string
+      default: ""
+    - name: setAt
+      type:
+        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.Time
+    - name: setBy
+      type:
+        scalar: string
+    - name: signupCredit
+      type:
+        scalar: numeric
+      default: 0
+- name: io.k8s.api.moirai.v1alpha1.EffectiveRole
+  map:
+    fields:
+    - name: direct
+      type:
+        scalar: string
+    - name: inheritedFrom
+      type:
+        scalar: string
+    - name: person
+      type:
+        scalar: string
+      default: ""
+    - name: role
+      type:
+        scalar: string
+      default: ""
+- name: io.k8s.api.moirai.v1alpha1.GitHubTeam
+  map:
+    fields:
+    - name: id
+      type:
+        scalar: numeric
+      default: 0
+    - name: slug
+      type:
+        scalar: string
+      default: ""
+- name: io.k8s.api.moirai.v1alpha1.Person
+  map:
+    fields:
+    - name: apiVersion
+      type:
+        scalar: string
+    - name: kind
+      type:
+        scalar: string
+    - name: metadata
+      type:
+        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta
+      default: {}
+    - name: spec
+      type:
+        namedType: io.k8s.api.moirai.v1alpha1.PersonSpec
+      default: {}
+- name: io.k8s.api.moirai.v1alpha1.PersonSpec
+  map:
+    fields:
+    - name: defaultProject
+      type:
+        scalar: string
+    - name: displayName
+      type:
+        scalar: string
+      default: ""
+    - name: email
+      type:
+        scalar: string
+      default: ""
+    - name: githubID
+      type:
+        scalar: numeric
+      default: 0
+    - name: home
+      type:
+        scalar: string
+    - name: inboxReadAt
+      type:
+        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.Time
+    - name: login
+      type:
+        scalar: string
+- name: io.k8s.api.moirai.v1alpha1.Project
+  map:
+    fields:
+    - name: apiVersion
+      type:
+        scalar: string
+    - name: kind
+      type:
+        scalar: string
+    - name: metadata
+      type:
+        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta
+      default: {}
+    - name: spec
+      type:
+        namedType: io.k8s.api.moirai.v1alpha1.ProjectSpec
+      default: {}
+    - name: status
+      type:
+        namedType: io.k8s.api.moirai.v1alpha1.ProjectStatus
+      default: {}
+- name: io.k8s.api.moirai.v1alpha1.ProjectLimit
+  map:
+    fields:
+    - name: micros
+      type:
+        scalar: numeric
+    - name: reason
+      type:
+        scalar: string
+      default: ""
+    - name: setAt
+      type:
+        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.Time
+    - name: setBy
+      type:
+        scalar: string
+- name: io.k8s.api.moirai.v1alpha1.ProjectMember
+  map:
+    fields:
+    - name: role
+      type:
+        scalar: string
+      default: ""
+    - name: team
+      type:
+        scalar: string
+      default: ""
+- name: io.k8s.api.moirai.v1alpha1.ProjectSpec
+  map:
+    fields:
+    - name: displayName
+      type:
+        scalar: string
+      default: ""
+    - name: limit
+      type:
+        namedType: io.k8s.api.moirai.v1alpha1.ProjectLimit
+    - name: members
+      type:
+        list:
+          elementType:
+            namedType: io.k8s.api.moirai.v1alpha1.ProjectMember
+          elementRelationship: associative
+          keys:
+          - team
+    - name: parent
+      type:
+        scalar: string
+    - name: retired
+      type:
+        scalar: boolean
+- name: io.k8s.api.moirai.v1alpha1.ProjectStatus
+  map:
+    fields:
+    - name: at
+      type:
+        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.MicroTime
+    - name: conditions
+      type:
+        list:
+          elementType:
+            namedType: io.k8s.apimachinery.pkg.apis.meta.v1.Condition
+          elementRelationship: associative
+          keys:
+          - type
+    - name: rate
+      type:
+        scalar: numeric
+    - name: roles
+      type:
+        list:
+          elementType:
+            namedType: io.k8s.api.moirai.v1alpha1.EffectiveRole
+          elementRelationship: associative
+          keys:
+          - person
+    - name: runsOut
+      type:
+        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.MicroTime
+    - name: spent
+      type:
+        scalar: numeric
+- name: io.k8s.api.moirai.v1alpha1.ResourceModel
+  map:
+    fields:
+    - name: microsPerUnitHour
+      type:
+        scalar: numeric
+    - name: name
+      type:
+        scalar: string
+      default: ""
+- name: io.k8s.api.moirai.v1alpha1.ServiceClass
+  map:
+    fields:
+    - name: default
+      type:
+        scalar: boolean
+    - name: guarantee
+      type:
+        scalar: string
+      default: ""
+    - name: multiplierPPM
+      type:
+        scalar: numeric
+    - name: name
+      type:
+        scalar: string
+      default: ""
+- name: io.k8s.api.moirai.v1alpha1.Team
+  map:
+    fields:
+    - name: apiVersion
+      type:
+        scalar: string
+    - name: kind
+      type:
+        scalar: string
+    - name: metadata
+      type:
+        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta
+      default: {}
+    - name: spec
+      type:
+        namedType: io.k8s.api.moirai.v1alpha1.TeamSpec
+      default: {}
+- name: io.k8s.api.moirai.v1alpha1.TeamMember
+  map:
+    fields:
+    - name: person
+      type:
+        scalar: string
+      default: ""
+    - name: role
+      type:
+        scalar: string
+      default: ""
+- name: io.k8s.api.moirai.v1alpha1.TeamSpec
+  map:
+    fields:
+    - name: displayName
+      type:
+        scalar: string
+      default: ""
+    - name: github
+      type:
+        namedType: io.k8s.api.moirai.v1alpha1.GitHubTeam
+    - name: members
+      type:
+        list:
+          elementType:
+            namedType: io.k8s.api.moirai.v1alpha1.TeamMember
+          elementRelationship: associative
+          keys:
+          - person
+    - name: person
+      type:
+        scalar: string
 - name: io.k8s.api.networking.v1.HTTPIngressPath
   map:
     fields:

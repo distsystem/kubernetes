@@ -1,0 +1,86 @@
+{
+  "apiVersion": "v1",
+  "groupVersion": "moirai.dist.systems/v1alpha1",
+  "kind": "APIResourceList",
+  "resources": [
+    {
+      "kind": "CreditPolicy",
+      "name": "creditpolicies",
+      "namespaced": false,
+      "singularName": "creditpolicy",
+      "storageVersionHash": "EHDB0cQYF/0=",
+      "verbs": [
+        "create",
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "update",
+        "watch"
+      ]
+    },
+    {
+      "kind": "Person",
+      "name": "people",
+      "namespaced": false,
+      "singularName": "person",
+      "storageVersionHash": "nPnvMDinWhU=",
+      "verbs": [
+        "create",
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "update",
+        "watch"
+      ]
+    },
+    {
+      "kind": "Project",
+      "name": "projects",
+      "namespaced": false,
+      "singularName": "project",
+      "storageVersionHash": "vhvBgJxTLjY=",
+      "verbs": [
+        "create",
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "update",
+        "watch"
+      ]
+    },
+    {
+      "kind": "Project",
+      "name": "projects/status",
+      "namespaced": false,
+      "singularName": "",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "kind": "Team",
+      "name": "teams",
+      "namespaced": false,
+      "singularName": "team",
+      "storageVersionHash": "vXsWjl8pGXA=",
+      "verbs": [
+        "create",
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "update",
+        "watch"
+      ]
+    }
+  ]
+}

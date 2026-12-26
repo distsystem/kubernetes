@@ -322,6 +322,29 @@ func GetEtcdStorageDataForNamespaceServedAt(namespace string, v string, isEmulat
 		},
 		// --
 
+		// k8s.io/kubernetes/pkg/apis/moirai/v1alpha1
+		gvr("moirai.dist.systems", "v1alpha1", "projects"): {
+			Stub:              `{"metadata": {"name": "lab"}, "spec": {"displayName": "Lab"}}`,
+			ExpectedEtcdPath:  "/registry/projects/lab",
+			IntroducedVersion: "1.38",
+		},
+		gvr("moirai.dist.systems", "v1alpha1", "people"): {
+			Stub:              `{"metadata": {"name": "u-alice"}, "spec": {"githubID": 1, "email": "alice@example.com", "displayName": "Alice"}}`,
+			ExpectedEtcdPath:  "/registry/people/u-alice",
+			IntroducedVersion: "1.38",
+		},
+		gvr("moirai.dist.systems", "v1alpha1", "teams"): {
+			Stub:              `{"metadata": {"name": "vision"}, "spec": {"displayName": "Vision", "github": {"id": 7, "slug": "vision"}}}`,
+			ExpectedEtcdPath:  "/registry/teams/vision",
+			IntroducedVersion: "1.38",
+		},
+		gvr("moirai.dist.systems", "v1alpha1", "creditpolicies"): {
+			Stub:              `{"metadata": {"name": "cluster"}, "spec": {"signupCredit": 0, "reason": "test", "enforcement": "Enforce"}}`,
+			ExpectedEtcdPath:  "/registry/creditpolicies/cluster",
+			IntroducedVersion: "1.38",
+		},
+		// --
+
 		// k8s.io/kubernetes/pkg/apis/lifecycle/v1alpha1
 		gvr("lifecycle.k8s.io", "v1alpha1", "evictionrequests"): {
 			Stub:              `{"metadata": {"name": "pod-eviction-request"}, "spec": {"target": {"pod": {"name": "my-workload", "uid": "3d7fdff1-3fe5-48b9-b106-1ee24b0277f6"}}, "requester": "drain.foo.com/bar", "intent": "Eviction"}}`,

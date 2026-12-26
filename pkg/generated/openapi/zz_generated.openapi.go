@@ -59,6 +59,7 @@ import (
 	v1beta3 "k8s.io/api/flowcontrol/v1beta3"
 	imagepolicyv1alpha1 "k8s.io/api/imagepolicy/v1alpha1"
 	lifecyclev1alpha1 "k8s.io/api/lifecycle/v1alpha1"
+	moiraiv1alpha1 "k8s.io/api/moirai/v1alpha1"
 	networkingv1 "k8s.io/api/networking/v1"
 	networkingv1beta1 "k8s.io/api/networking/v1beta1"
 	nodev1 "k8s.io/api/node/v1"
@@ -913,6 +914,26 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		lifecyclev1alpha1.Requester{}.OpenAPIModelName():                                                                schema_k8sio_api_lifecycle_v1alpha1_Requester(ref),
 		lifecyclev1alpha1.ResponderStatus{}.OpenAPIModelName():                                                          schema_k8sio_api_lifecycle_v1alpha1_ResponderStatus(ref),
 		lifecyclev1alpha1.TargetResponder{}.OpenAPIModelName():                                                          schema_k8sio_api_lifecycle_v1alpha1_TargetResponder(ref),
+		moiraiv1alpha1.CreditPolicy{}.OpenAPIModelName():                                                                schema_k8sio_api_moirai_v1alpha1_CreditPolicy(ref),
+		moiraiv1alpha1.CreditPolicyList{}.OpenAPIModelName():                                                            schema_k8sio_api_moirai_v1alpha1_CreditPolicyList(ref),
+		moiraiv1alpha1.CreditPolicySpec{}.OpenAPIModelName():                                                            schema_k8sio_api_moirai_v1alpha1_CreditPolicySpec(ref),
+		moiraiv1alpha1.EffectiveRole{}.OpenAPIModelName():                                                               schema_k8sio_api_moirai_v1alpha1_EffectiveRole(ref),
+		moiraiv1alpha1.GitHubTeam{}.OpenAPIModelName():                                                                  schema_k8sio_api_moirai_v1alpha1_GitHubTeam(ref),
+		moiraiv1alpha1.Person{}.OpenAPIModelName():                                                                      schema_k8sio_api_moirai_v1alpha1_Person(ref),
+		moiraiv1alpha1.PersonList{}.OpenAPIModelName():                                                                  schema_k8sio_api_moirai_v1alpha1_PersonList(ref),
+		moiraiv1alpha1.PersonSpec{}.OpenAPIModelName():                                                                  schema_k8sio_api_moirai_v1alpha1_PersonSpec(ref),
+		moiraiv1alpha1.Project{}.OpenAPIModelName():                                                                     schema_k8sio_api_moirai_v1alpha1_Project(ref),
+		moiraiv1alpha1.ProjectLimit{}.OpenAPIModelName():                                                                schema_k8sio_api_moirai_v1alpha1_ProjectLimit(ref),
+		moiraiv1alpha1.ProjectList{}.OpenAPIModelName():                                                                 schema_k8sio_api_moirai_v1alpha1_ProjectList(ref),
+		moiraiv1alpha1.ProjectMember{}.OpenAPIModelName():                                                               schema_k8sio_api_moirai_v1alpha1_ProjectMember(ref),
+		moiraiv1alpha1.ProjectSpec{}.OpenAPIModelName():                                                                 schema_k8sio_api_moirai_v1alpha1_ProjectSpec(ref),
+		moiraiv1alpha1.ProjectStatus{}.OpenAPIModelName():                                                               schema_k8sio_api_moirai_v1alpha1_ProjectStatus(ref),
+		moiraiv1alpha1.ResourceModel{}.OpenAPIModelName():                                                               schema_k8sio_api_moirai_v1alpha1_ResourceModel(ref),
+		moiraiv1alpha1.ServiceClass{}.OpenAPIModelName():                                                                schema_k8sio_api_moirai_v1alpha1_ServiceClass(ref),
+		moiraiv1alpha1.Team{}.OpenAPIModelName():                                                                        schema_k8sio_api_moirai_v1alpha1_Team(ref),
+		moiraiv1alpha1.TeamList{}.OpenAPIModelName():                                                                    schema_k8sio_api_moirai_v1alpha1_TeamList(ref),
+		moiraiv1alpha1.TeamMember{}.OpenAPIModelName():                                                                  schema_k8sio_api_moirai_v1alpha1_TeamMember(ref),
+		moiraiv1alpha1.TeamSpec{}.OpenAPIModelName():                                                                    schema_k8sio_api_moirai_v1alpha1_TeamSpec(ref),
 		networkingv1.HTTPIngressPath{}.OpenAPIModelName():                                                               schema_k8sio_api_networking_v1_HTTPIngressPath(ref),
 		networkingv1.HTTPIngressRuleValue{}.OpenAPIModelName():                                                          schema_k8sio_api_networking_v1_HTTPIngressRuleValue(ref),
 		networkingv1.IPAddress{}.OpenAPIModelName():                                                                     schema_k8sio_api_networking_v1_IPAddress(ref),
@@ -42786,6 +42807,1008 @@ func schema_k8sio_api_lifecycle_v1alpha1_TargetResponder(ref common.ReferenceCal
 				},
 			},
 		},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_CreditPolicy(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "CreditPolicy is what things cost: one object, named cluster.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Standard object's metadata.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Description: "spec is the price list.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(moiraiv1alpha1.CreditPolicySpec{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"spec"},
+			},
+		},
+		Dependencies: []string{
+			moiraiv1alpha1.CreditPolicySpec{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_CreditPolicyList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "CreditPolicyList is a list of credit policies; there is at most one.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Standard list metadata.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Description: "items is the list of credit policies.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Ref: ref(moiraiv1alpha1.CreditPolicy{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			moiraiv1alpha1.CreditPolicy{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_CreditPolicySpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "CreditPolicySpec is the price list.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"models": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-map-keys": []interface{}{
+									"name",
+								},
+								"x-kubernetes-list-type": "map",
+							},
+						},
+						SchemaProps: spec.SchemaProps{
+							Description: "models are the base rates of resources: cpu per vCPU, memory per GiB, and each GPU model per GPU.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Ref: ref(moiraiv1alpha1.ResourceModel{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"classes": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-map-keys": []interface{}{
+									"name",
+								},
+								"x-kubernetes-list-type": "map",
+							},
+						},
+						SchemaProps: spec.SchemaProps{
+							Description: "classes are the service classes pods run in.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Ref: ref(moiraiv1alpha1.ServiceClass{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"signupCredit": {
+						SchemaProps: spec.SchemaProps{
+							Description: "signupCredit is the limit a person's own project gets at their first sign-in, in millionths of a dollar.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+					"enforcement": {
+						SchemaProps: spec.SchemaProps{
+							Description: "enforcement is whether the gate holds back pods, the stopper stops them and admission refuses the pods that break Moirai's rules (Enforce), or all three only report what they would do (Shadow), as a change to the policy is tried first. Rules on identities and sessions always hold.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"reason": {
+						SchemaProps: spec.SchemaProps{
+							Description: "reason says why the credit policy is what it is.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"setBy": {
+						SchemaProps: spec.SchemaProps{
+							Description: "setBy is who last changed the credit policy, recorded by kube-apiserver.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"setAt": {
+						SchemaProps: spec.SchemaProps{
+							Description: "setAt is when the credit policy last changed, recorded by kube-apiserver.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"signupCredit", "enforcement", "reason"},
+			},
+		},
+		Dependencies: []string{
+			moiraiv1alpha1.ResourceModel{}.OpenAPIModelName(), moiraiv1alpha1.ServiceClass{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_EffectiveRole(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "EffectiveRole is a person's roles on a project.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"person": {
+						SchemaProps: spec.SchemaProps{
+							Description: "person names the Person.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"role": {
+						SchemaProps: spec.SchemaProps{
+							Description: "role is the strongest role they hold on the project.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"direct": {
+						SchemaProps: spec.SchemaProps{
+							Description: "direct is the strongest role their teams hold on the project itself.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"inheritedFrom": {
+						SchemaProps: spec.SchemaProps{
+							Description: "inheritedFrom is, when role is stronger than direct, the nearest project above whose grant gives it.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"person", "role"},
+			},
+		},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_GitHubTeam(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "GitHubTeam names a team of the GitHub organization.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"id": {
+						SchemaProps: spec.SchemaProps{
+							Description: "id is the team's ID on GitHub.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+					"slug": {
+						SchemaProps: spec.SchemaProps{
+							Description: "slug is the team's slug on GitHub.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"id", "slug"},
+			},
+		},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_Person(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "Person is a member of the lab. Their identity in the cluster is the default service account of the namespace named by spec.home.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Standard object's metadata.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Description: "spec is what is known about the person.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(moiraiv1alpha1.PersonSpec{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"spec"},
+			},
+		},
+		Dependencies: []string{
+			moiraiv1alpha1.PersonSpec{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_PersonList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "PersonList is a list of people.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Standard list metadata.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Description: "items is the list of people.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Ref: ref(moiraiv1alpha1.Person{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			moiraiv1alpha1.Person{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_PersonSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "PersonSpec is what is known about a person.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"githubID": {
+						SchemaProps: spec.SchemaProps{
+							Description: "githubID is the person's GitHub user ID, which GitHub never gives anyone else.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+					"login": {
+						SchemaProps: spec.SchemaProps{
+							Description: "login is the person's GitHub login; empty once GitHub gives it to someone else.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"email": {
+						SchemaProps: spec.SchemaProps{
+							Description: "email is the person's email address on GitHub.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"displayName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "displayName is the person's name on GitHub.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"home": {
+						SchemaProps: spec.SchemaProps{
+							Description: "home is the person's own project, made at their first sign-in; it names their namespace.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"defaultProject": {
+						SchemaProps: spec.SchemaProps{
+							Description: "defaultProject is the project pods in the person's namespace bill when they name none; home when empty or retired.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"inboxReadAt": {
+						SchemaProps: spec.SchemaProps{
+							Description: "inboxReadAt is the moment up to which the person has read their Inbox.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"githubID", "email", "displayName"},
+			},
+		},
+		Dependencies: []string{
+			metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_Project(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "Project is a node of Moirai's project tree. Pods bill a project by its name in their moirai.dist.systems/project label.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Standard object's metadata.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Description: "spec is what people declare about the project.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(moiraiv1alpha1.ProjectSpec{}.OpenAPIModelName()),
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Description: "status is what Moirai's components record about the project.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(moiraiv1alpha1.ProjectStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"spec"},
+			},
+		},
+		Dependencies: []string{
+			moiraiv1alpha1.ProjectSpec{}.OpenAPIModelName(), moiraiv1alpha1.ProjectStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_ProjectLimit(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "ProjectLimit caps a project's spending.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"micros": {
+						SchemaProps: spec.SchemaProps{
+							Description: "micros is the cap in millionths of a dollar; absent lifts it.",
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+					"reason": {
+						SchemaProps: spec.SchemaProps{
+							Description: "reason says why the limit is what it is.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"setBy": {
+						SchemaProps: spec.SchemaProps{
+							Description: "setBy is who set the limit, recorded by kube-apiserver.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"setAt": {
+						SchemaProps: spec.SchemaProps{
+							Description: "setAt is when the limit was set, recorded by kube-apiserver.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"reason"},
+			},
+		},
+		Dependencies: []string{
+			metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_ProjectList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "ProjectList is a list of projects.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Standard list metadata.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Description: "items is the list of projects.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Ref: ref(moiraiv1alpha1.Project{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			moiraiv1alpha1.Project{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_ProjectMember(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "ProjectMember is a team's role on a project.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"team": {
+						SchemaProps: spec.SchemaProps{
+							Description: "team names the Team.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"role": {
+						SchemaProps: spec.SchemaProps{
+							Description: "role is the team's role on the project.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"team", "role"},
+			},
+		},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_ProjectSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "ProjectSpec is what people declare about a project.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"displayName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "displayName is how people see the project.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"parent": {
+						SchemaProps: spec.SchemaProps{
+							Description: "parent is the project above this one; empty only for the root.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"members": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-map-keys": []interface{}{
+									"team",
+								},
+								"x-kubernetes-list-type": "map",
+							},
+						},
+						SchemaProps: spec.SchemaProps{
+							Description: "members are the roles teams hold on the project, and below it.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Ref: ref(moiraiv1alpha1.ProjectMember{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"limit": {
+						SchemaProps: spec.SchemaProps{
+							Description: "limit caps what the project and every project below it spend together. A project without one is capped only by the projects above; the root without one has nothing to spend.",
+							Ref:         ref(moiraiv1alpha1.ProjectLimit{}.OpenAPIModelName()),
+						},
+					},
+					"retired": {
+						SchemaProps: spec.SchemaProps{
+							Description: "retired marks a deleted project: its name is never used again, and what it spent still counts toward the projects above.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"displayName"},
+			},
+		},
+		Dependencies: []string{
+			moiraiv1alpha1.ProjectLimit{}.OpenAPIModelName(), moiraiv1alpha1.ProjectMember{}.OpenAPIModelName()},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_ProjectStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "ProjectStatus is what Moirai's components record about a project.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"spent": {
+						SchemaProps: spec.SchemaProps{
+							Description: "spent is what the project and every project below it had spent at the moment at, in millionths of a dollar, running pods included. Written by moirai-history.",
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+					"rate": {
+						SchemaProps: spec.SchemaProps{
+							Description: "rate is what they spend per hour at the moment at, in millionths of a dollar. Written by moirai-history.",
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+					"at": {
+						SchemaProps: spec.SchemaProps{
+							Description: "at is the moment spent and rate hold for. Written by moirai-history.",
+							Ref:         ref(metav1.MicroTime{}.OpenAPIModelName()),
+						},
+					},
+					"runsOut": {
+						SchemaProps: spec.SchemaProps{
+							Description: "runsOut is when, at this rate, the project or a project above it has nothing left to spend; absent when that never happens. Written by moirai-history.",
+							Ref:         ref(metav1.MicroTime{}.OpenAPIModelName()),
+						},
+					},
+					"roles": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-map-keys": []interface{}{
+									"person",
+								},
+								"x-kubernetes-list-type": "map",
+							},
+						},
+						SchemaProps: spec.SchemaProps{
+							Description: "roles are the people holding a role on the project, and where it comes from. Written by kube-controller-manager.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Ref: ref(moiraiv1alpha1.EffectiveRole{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"conditions": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-map-keys": []interface{}{
+									"type",
+								},
+								"x-kubernetes-list-type": "map",
+							},
+						},
+						SchemaProps: spec.SchemaProps{
+							Description: "conditions report problems of the project's place in the tree. Written by kube-controller-manager.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Ref: ref(metav1.Condition{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			moiraiv1alpha1.EffectiveRole{}.OpenAPIModelName(), metav1.Condition{}.OpenAPIModelName(), metav1.MicroTime{}.OpenAPIModelName()},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_ResourceModel(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "ResourceModel is the base rate of a resource.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "name is cpu, memory, or a GPU model.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"microsPerUnitHour": {
+						SchemaProps: spec.SchemaProps{
+							Description: "microsPerUnitHour is the rate in millionths of a dollar per unit and hour; absent holds back the pods that request the model.",
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+				},
+				Required: []string{"name"},
+			},
+		},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_ServiceClass(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "ServiceClass is a class pods run in.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "name names the class; pods select it as the PriorityClass moirai-<name>.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"guarantee": {
+						SchemaProps: spec.SchemaProps{
+							Description: "guarantee is whether pods of the class may be preempted.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"default": {
+						SchemaProps: spec.SchemaProps{
+							Description: "default is the class of pods that name none; at most one class is the default.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"multiplierPPM": {
+						SchemaProps: spec.SchemaProps{
+							Description: "multiplierPPM multiplies the base rates, in parts per million; zero is a free class, absent holds back the pods of the class.",
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+				},
+				Required: []string{"name", "guarantee"},
+			},
+		},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_Team(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "Team is a group of people receiving project roles: a team of the GitHub organization, or a person's own team, named after them, whose only member they are.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Standard object's metadata.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Description: "spec is the team and its members.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(moiraiv1alpha1.TeamSpec{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"spec"},
+			},
+		},
+		Dependencies: []string{
+			moiraiv1alpha1.TeamSpec{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_TeamList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "TeamList is a list of teams.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Standard list metadata.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Description: "items is the list of teams.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Ref: ref(moiraiv1alpha1.Team{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			moiraiv1alpha1.Team{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_TeamMember(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "TeamMember is a person's role within a team.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"person": {
+						SchemaProps: spec.SchemaProps{
+							Description: "person names the Person.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"role": {
+						SchemaProps: spec.SchemaProps{
+							Description: "role is their role within the team.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"person", "role"},
+			},
+		},
+	}
+}
+
+func schema_k8sio_api_moirai_v1alpha1_TeamSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "TeamSpec is a team and its members.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"displayName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "displayName is how people see the team.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"person": {
+						SchemaProps: spec.SchemaProps{
+							Description: "person names the Person of a personal team, its only member.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"github": {
+						SchemaProps: spec.SchemaProps{
+							Description: "github is the GitHub team this one mirrors; absent for a personal team.",
+							Ref:         ref(moiraiv1alpha1.GitHubTeam{}.OpenAPIModelName()),
+						},
+					},
+					"members": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-map-keys": []interface{}{
+									"person",
+								},
+								"x-kubernetes-list-type": "map",
+							},
+						},
+						SchemaProps: spec.SchemaProps{
+							Description: "members are the people of a mirrored team.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Ref: ref(moiraiv1alpha1.TeamMember{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"displayName"},
+			},
+		},
+		Dependencies: []string{
+			moiraiv1alpha1.GitHubTeam{}.OpenAPIModelName(), moiraiv1alpha1.TeamMember{}.OpenAPIModelName()},
 	}
 }
 
