@@ -34,6 +34,7 @@ const (
 	NodeVolumeLimits                = "NodeVolumeLimits"
 	PodTopologySpread               = "PodTopologySpread"
 	DeferredPodScheduling           = "DeferredPodScheduling"
+	MoiraiGate                      = "MoiraiGate"
 	SchedulingGates                 = "SchedulingGates"
 	TaintToleration                 = "TaintToleration"
 	VolumeBinding                   = "VolumeBinding"
