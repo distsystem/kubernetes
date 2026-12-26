@@ -43,6 +43,8 @@ import (
 	"k8s.io/kubernetes/pkg/auth/nodeidentifier"
 	"k8s.io/kubernetes/pkg/features"
 	"k8s.io/kubernetes/pkg/kubeapiserver/authorizer/modes"
+	"k8s.io/kubernetes/pkg/moirai/directory"
+	"k8s.io/kubernetes/plugin/pkg/auth/authorizer/moirai"
 	"k8s.io/kubernetes/plugin/pkg/auth/authorizer/node"
 	"k8s.io/kubernetes/plugin/pkg/auth/authorizer/rbac"
 	"k8s.io/kubernetes/plugin/pkg/auth/authorizer/rbac/bootstrappolicy"
@@ -137,6 +139,9 @@ func (config Config) New(ctx context.Context, serverID string) (authorizer.Autho
 			)
 			r.nodeAuthorizer = node.NewAuthorizer(graph, nodeidentifier.NewDefaultNodeIdentifier(), bootstrappolicy.NodeRules())
 
+		case authzconfig.AuthorizerType(modes.ModeMoirai):
+			m := config.VersionedInformerFactory.Moirai().V1alpha1()
+			r.moiraiAuthorizer = moirai.New(directory.New(m.Projects(), m.Persons(), m.Teams()))
 		case authzconfig.AuthorizerType(modes.ModeABAC):
 			var err error
 			r.abacAuthorizer, err = abac.NewFromFile(config.PolicyFile)

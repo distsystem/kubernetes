@@ -47,6 +47,7 @@ import (
 	"k8s.io/klog/v2"
 	"k8s.io/kubernetes/pkg/auth/authorizer/abac"
 	"k8s.io/kubernetes/pkg/kubeapiserver/authorizer/modes"
+	"k8s.io/kubernetes/plugin/pkg/auth/authorizer/moirai"
 	"k8s.io/kubernetes/plugin/pkg/auth/authorizer/node"
 	"k8s.io/kubernetes/plugin/pkg/auth/authorizer/rbac"
 )
@@ -66,6 +67,7 @@ type reloadableAuthorizerResolver struct {
 	requireNonWebhookTypes sets.Set[authzconfig.AuthorizerType]
 
 	nodeAuthorizer                    *node.NodeAuthorizer
+	moiraiAuthorizer                  *moirai.Authorizer
 	rbacAuthorizer                    *rbac.RBACAuthorizer
 	abacAuthorizer                    abac.PolicyList
 	compiler                          authorizationcel.Compiler                    // non-nil and shared across reloads.
@@ -131,6 +133,14 @@ func (r *reloadableAuthorizerResolver) newForConfig(authzConfig *authzconfig.Aut
 				Authorizer:     authorizationmetrics.InstrumentedAuthorizer(string(configuredAuthorizer.Type), configuredAuthorizer.Name, r.nodeAuthorizer),
 			})
 			ruleResolvers = append(ruleResolvers, r.nodeAuthorizer)
+		case authzconfig.AuthorizerType(modes.ModeMoirai):
+			if r.moiraiAuthorizer == nil {
+				return nil, nil, fmt.Errorf("authorizer type Moirai is not allowed if it was not enabled at initial server startup")
+			}
+			authorizers = append(authorizers, union.NamedAuthorizer{
+				AuthorizerName: configuredAuthorizer.Name,
+				Authorizer:     authorizationmetrics.InstrumentedAuthorizer(string(configuredAuthorizer.Type), configuredAuthorizer.Name, r.moiraiAuthorizer),
+			})
 		case authzconfig.AuthorizerType(modes.ModeAlwaysAllow):
 			alwaysAllowAuthorizer := authorizerfactory.NewAlwaysAllowAuthorizer()
 			authorizers = append(authorizers, union.NamedAuthorizer{
